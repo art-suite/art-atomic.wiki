@@ -83,3 +83,8 @@ a.interpolate b, .25
 ```
 
 ### Export: .toJson, .toString, .toArray, .toObject
+
+* .toJson() -> json string
+* .toString() -> string
+* .toArray() -> array of the property values
+* .toObject() -> plain object containing each property
