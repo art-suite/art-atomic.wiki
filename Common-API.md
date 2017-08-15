@@ -68,4 +68,14 @@ Derivative Operator:
 
 ### Interpolation: .interpolate
 
+Interpolation provides a linear interpolation between two atomics of the same type using pairwise interpolation for each property. Interpolate takes two arguments: the second object, `b` and a number, `i`. When `i == 0`, `this` is returned. When `i == 1` then `b` is returned. For any other value, a linear interpolation a new object is returned with each property set to the pairwise interpolation of the source properties.
+
+```coffeescript
+a = point 1, 2
+b = point 3, 4
+
+a.interpolate b, .25
+# > point(1.5, 2.5)
+```
+
 ### Export: .toJson, toString, .toArray, .toObject
