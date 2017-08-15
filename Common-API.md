@@ -6,9 +6,11 @@ All ArtAtomic classes support a standard set of ways you can build them. They ar
 
 ```coffeescript
 new Point 1, 2
-new Point "1, 2"
 new Point [1, 2]
 new Point x: 1, y: 2
+new Point "1, 2"   
+# The from-string constructor searches for the first two numbers in 
+# a string, so nearly any string format works.
 ```
 
 ### Arithmetic: .add, .sub, .mul, .div
