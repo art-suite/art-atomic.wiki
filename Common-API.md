@@ -44,12 +44,23 @@ out = p1.add p2, temp
 # out == temp
 
 # add p1 and p2, put the result in temp - also, temp is the return value
-out = p1.mul p2, temp
-# > point(3, 8)
+out = p1.mul temp, temp
+# > point(4, 12)
 # out == temp; the old value of temp was clobbered
+# It's always safe to use the "into" value as either input.
 ```
 
 ### Comparison: .lt, .gt, .gte, .lte, .eq, .neq, between
+
+All atomics support a full set of comparators. Like the arithmetic operators, they are applied piecewise, one property pair at a time. They only return true if **all** pair-wise comparisons are true - except `neq` which is just `!eq`.
+
+Operators:
+* lt: <
+* gt: >
+* gte: >=
+* lte: <=
+* eq: == (JavaScript ===)
+* neq: !(a.eq b)
 
 ### Getters: .inspectedObjects, .plainObjects, .array
 
