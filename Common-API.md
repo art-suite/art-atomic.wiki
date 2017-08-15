@@ -11,6 +11,11 @@ new Point x: 1, y: 2
 new Point "1, 2"   
 # The from-string constructor searches for the first two numbers in 
 # a string, so nearly any string format works.
+
+new Point 10
+# == new Point 10, 10
+# Each atomic has some additional, legal constructor parameters.
+# In this example, point takes 1 number and sets both x and y to that number.
 ```
 
 ### Arithmetic: .add, .sub, .mul, .div
