@@ -52,15 +52,17 @@ out = p1.mul temp, temp
 
 ### Comparison: .lt, .gt, .gte, .lte, .eq, .neq, between
 
-All atomics support a full set of comparators. Like the arithmetic operators, they are applied piecewise, one property pair at a time. They only return true if **all** pair-wise comparisons are true - except `neq` which is just `!eq`.
+All atomics support a full set of comparators. Like the arithmetic operators, they are applied piecewise, one property pair at a time. They only return true if **all** pair-wise comparisons are true. The exception is `neq` see it's definitions below.
 
-Operators:
+Pair-wise Operators:
 * lt: <
 * gt: >
 * gte: >=
 * lte: <=
 * eq: == (JavaScript ===)
-* neq: !(a.eq b)
+
+Derivative Operator:
+* neq: `!(a.eq b)`
 
 ### Getters: .inspectedObjects, .plainObjects, .array
 
