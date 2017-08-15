@@ -20,6 +20,35 @@ new Point 10
 
 ### Arithmetic: .add, .sub, .mul, .div
 
+Arithmetic is performed piecewise, one property pair at a time, and a new object is returned:
+
+```coffeescript
+p1 = point 1, 2
+p2 = point 3, 4
+
+p1.add p2
+# > point(4, 6)
+
+p2.sub p1
+# > point(2, 2)
+```
+
+In addition to the pure-functional arithmetic methods, there are also mutation-based variants. These are useful to optimize performance by minimizing the number of objects created. They work the same as above except you also specify an object to place the result into instead of creating a new object. For safety, only mutate objects you can prove no other reference exists. Example:
+
+```coffeescript
+temp = new Point # guaranteed local point with no external referenes
+
+# add p1 and p2, put the result in temp - also, temp is the return value
+out = p1.add p2, temp
+# > point(4, 6)
+# out == temp
+
+# add p1 and p2, put the result in temp - also, temp is the return value
+out = p1.mul p2, temp
+# > point(3, 8)
+# out == temp; the old value of temp was clobbered
+```
+
 ### Comparison: .lt, .gt, .gte, .lte, .eq, .neq, between
 
 ### Getters: .inspectedObjects, .plainObjects, .array
