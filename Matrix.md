@@ -1,3 +1,5 @@
+[[Common API]]
+
 # const matrixes (treat as read-only!)
 ```coffee
 Matrix.identityMatrix
